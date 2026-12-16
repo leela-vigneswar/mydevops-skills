@@ -1,14 +1,28 @@
 {
   "name": "vignesh-devops-skills",
-  "description": "Claude Code skills for JoinDevOps students",
   "owner": {
-    "name": "Vignesh"
+    "name": "Vignesh",
+    "url": "https://leelavignesh.in"
+  },
+  "metadata": {
+    "description": "Claude Code skills for JoinDevOps students",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "mydevops-coding-style",
       "source": "./mydevops-coding-style",
-      "description": "Vignesh coding style for shell, Terraform, Ansible, Docker, Kubernetes and CI/CD"
+      "description": "Write shell, Terraform, Ansible, Docker, Kubernetes and CI/CD code in the JoinDevOps class style",
+      "version": "1.0.0",
+      "author": {
+        "name": "Vignesh",
+        "url": "https://leelavignesh.in"
+      },
+      "homepage": "https://github.com/leela-vigneswar/mydevops-skills",
+      "repository": "https://github.com/leela-vigneswar/mydevops-skills",
+      "license": "MIT",
+      "keywords": ["devops", "shell", "terraform", "ansible", "docker", "kubernetes", "helm", "argocd", "jenkins", "github-actions"],
+      "category": "development"
     }
   ]
 }

@@ -40,7 +40,7 @@ Base64 is not encryption. Leave `<BASE64_VALUE>` in committed files and tell the
 - An HPA without `namespace`.
 
 ## How to work
-Every template is a Markdown file named after the real file plus `.md` (for example `common.sh.md` holds `common.sh`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
+Every template is a Markdown file named after the real file plus `.md` (for example `01-namespace.yaml.md` holds `01-namespace.yaml`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
 1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/kubernetes/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
