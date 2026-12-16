@@ -1,6 +1,6 @@
 {
   "name": "mydevops-coding-style",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write shell, Terraform, Ansible, Docker, Kubernetes and CI/CD code in the JoinDevOps class style",
   "author": {
     "name": "Vignesh",
