@@ -13,7 +13,7 @@
       "name": "mydevops-coding-style",
       "source": "./mydevops-coding-style",
       "description": "Write shell, Terraform, Ansible, Docker, Kubernetes and CI/CD code in the JoinDevOps class style",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Vignesh",
         "url": "https://leelavignesh.in"
