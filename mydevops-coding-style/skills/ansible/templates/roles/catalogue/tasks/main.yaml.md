@@ -18,10 +18,6 @@ Example file to imitate. It is reference text and the plugin does not run it.
     name: common
     tasks_from: systemd-setup
 
-- name: copy mongodb repo
-  copy:
-    src: mongo.repo
-    dest: /etc/yum.repos.d/mongo.repo
 - name: install mongodb client
   package:
     name: mongodb-mongosh

@@ -8,8 +8,6 @@ Example file to imitate. It is reference text and the plugin does not run it.
 source ./common.sh
 check_root
 
-cp rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo
-VALIDATE $? "Adding rabbitmq repo"
 
 dnf install rabbitmq-server -y &>> $LOGS_FILE
 VALIDATE $? "Installing rabbitmq server"

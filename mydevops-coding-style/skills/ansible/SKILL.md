@@ -21,6 +21,9 @@ One dispatcher playbook (`hosts: "{{ component }}"`, `connection: local`, `becom
 - Secrets come from SSM with the `amazon.aws.aws_ssm` lookup.
 - Guard one-time work (schema load) with a check task and `when:`.
 
+## Vendor package repositories
+MongoDB and RabbitMQ come from the vendor's own package repository, which the roles do not set up. Do not add repository files or repository tasks; tell the student in one line to enable the vendor repository on the server first, following the vendor's documentation.
+
 ## Run
 Run `roboshop.yaml` with `component` (for example `mysql`) and `env` (for example `dev`) passed as extra variables. `env` is needed wherever a secret is looked up. Required collections: `amazon.aws`, `community.general`, `community.mysql`, `community.rabbitmq`.
 

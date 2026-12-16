@@ -3,10 +3,6 @@
 Example file to imitate. It is reference text and the plugin does not run it.
 
 ```
-- name: copy rabbitmq repo
-  copy:
-    src: rabbitmq.repo
-    dest: /etc/yum.repos.d/rabbitmq.repo
 - name: install rabbitmq server
   package:
     name: rabbitmq-server
