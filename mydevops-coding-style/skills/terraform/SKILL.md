@@ -14,6 +14,9 @@ description: Write or fix Terraform in the JoinDevOps (DAWS 90s) style. Use for 
 
 Read every file of the folder you imitate, not only `main.tf`.
 
+## Bastion user data
+The bastion template only grows the disk. Do not add package repositories or tool installs to user data; tell the student in one line to install the tools they need on the bastion themselves.
+
 ## Layout
 - One repo per reusable module, flat: `main.tf variables.tf locals.tf data.tf outputs.tf`.
 - Environment repo: numbered stack folders applied in order, each with its own state.

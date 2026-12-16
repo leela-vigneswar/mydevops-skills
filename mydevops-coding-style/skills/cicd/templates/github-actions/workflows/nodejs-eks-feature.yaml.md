@@ -258,10 +258,7 @@ jobs:
           ARGOCD_AUTH_TOKEN: ${{ secrets.ARGOCD_AUTH_TOKEN }}
         run: |
           set -e
-          curl -sSL -o argocd https://${ARGOCD_SERVER}/download/argocd-linux-amd64
-          chmod +x argocd
-          sudo mv argocd /usr/local/bin/argocd
-
+          # the argocd CLI comes with the self-hosted runner image
           argocd app sync ${{ inputs.argocd-app }}
           argocd app wait ${{ inputs.argocd-app }} --health --timeout 300
       - name: status-dev-deploy

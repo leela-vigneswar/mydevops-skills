@@ -12,10 +12,10 @@ description: Write or fix Linux shell scripts in the JoinDevOps (DAWS 90s) style
 | One self-contained script | `standalone-component.sh` |
 | Housekeeping (old logs, loops over files) | `utility-script.sh` |
 | Create or delete EC2 + Route53 records | `project/roboshop-v2.sh` |
-| systemd unit, yum repo, nginx | `project/*.service`, `*.repo`, `nginx.conf` |
+| systemd unit, nginx | `project/*.service`, `nginx.conf` |
 
 ## Layout
-Flat folder: `common.sh`, `01-mongodb.sh` ... `10-frontend.sh` (two-digit prefix gives run order), with `.service`, `.repo` and `.conf` files beside them.
+Flat folder: `common.sh`, `01-mongodb.sh` ... `10-frontend.sh` (two-digit prefix gives run order), with `.service` and `.conf` files beside them.
 
 ## Rules
 - `#!/bin/bash`, 4-space indent.
@@ -28,6 +28,9 @@ Flat folder: `common.sh`, `01-mongodb.sh` ... `10-frontend.sh` (two-digit prefix
 
 ## Running scripts that need a password
 The script asks for the password with a silent prompt, so nothing is stored in the file. The student runs it as root and types the password when asked.
+
+## Vendor package repositories
+MongoDB and RabbitMQ come from the vendor's own package repository, which the templates do not set up. Do not write repository files or add repositories in generated scripts; tell the student in one line to enable the vendor repository on the server first, following the vendor's documentation.
 
 ## Known gaps in the class code (do not spread them)
 - `VALIDATE` only checks the last command before it; place it right after the command that matters.

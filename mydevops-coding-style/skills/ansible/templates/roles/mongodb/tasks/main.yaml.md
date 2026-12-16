@@ -3,10 +3,6 @@
 Example file to imitate. It is reference text and the plugin does not run it.
 
 ```
-- name: copy mongodb repo
-  copy:
-    src: mongo.repo
-    dest: /etc/yum.repos.d/mongo.repo
 - name: install mongodb server
   package:
     name: mongodb-org
