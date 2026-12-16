@@ -19,15 +19,15 @@ Flat folder: `common.sh`, `01-mongodb.sh` ... `10-frontend.sh` (two-digit prefix
 
 ## Rules
 - `#!/bin/bash`, 4-space indent.
-- `LOGS_FOLDER="/var/log/<project>"`, `LOGS_FILE="$LOGS_FOLDER/$0.log"`, `SCRIPT_DIR=$PWD`, `USERID=$(id -u)`, colours `R G Y N`, `TIMESTAMP`.
-- Root check first. Every important command is followed by `VALIDATE $? "message"`. Command output goes to the log with `&>>$LOGS_FILE`.
+- Globals at the top: `LOGS_FOLDER` (a folder named after the project under `/var/log`), `LOGS_FILE` (named after the script, inside `LOGS_FOLDER`), `SCRIPT_DIR` (the working directory), `USERID` (the current user ID), colours `R G Y N`, `TIMESTAMP`. Copy their exact form from the template.
+- Root check first. Every important command is followed by a `VALIDATE` call with its exit status and a message. Command output is appended to `LOGS_FILE`, as in the templates.
 - No `set -e` or `trap` in component scripts.
 - Globals `UPPER_SNAKE`; functions `lower_snake(){` (`VALIDATE` is the exception).
 - Re-runnable: check before creating users or loading schema, and print `SKIPPING`.
 - A component script in the common.sh style is short: set `app_name`, `source ./common.sh`, `check_root`, call the setup functions, `print_total_time`.
 
 ## Running scripts that need a password
-The script asks for the password with `read -r -s -p`, so nothing is stored in the file. Run it as `sudo sh 03-mysql.sh` and type the password when asked.
+The script asks for the password with a silent prompt, so nothing is stored in the file. The student runs it as root and types the password when asked.
 
 ## Known gaps in the class code (do not spread them)
 - `VALIDATE` only checks the last command before it; place it right after the command that matters.
@@ -36,7 +36,7 @@ The script asks for the password with `read -r -s -p`, so nothing is stored in t
 ## How to work
 Every template is a Markdown file named after the real file plus `.md` (for example `common.sh.md` holds `common.sh`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
-1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/shell-script/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+1. Find the closest file in the `templates/` folder next to this SKILL.md and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 
