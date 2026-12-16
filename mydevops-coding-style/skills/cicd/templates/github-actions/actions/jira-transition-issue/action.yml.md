@@ -24,33 +24,39 @@ runs:
   using: composite
   steps:
     - shell: bash
+      env:
+        ISSUE_KEY: ${{ inputs.issue_key }}
+        TARGET_STATUS: ${{ inputs.target_status }}
+        JIRA_BASE_URL: ${{ inputs.jira_base_url }}
+        JIRA_EMAIL: ${{ inputs.jira_email }}
+        JIRA_API_TOKEN: ${{ inputs.jira_api_token }}
       run: |
-        current=$(curl -sf -u "${{ inputs.jira_email }}:${{ inputs.jira_api_token }}" \
+        current=$(curl -sf -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
           -H "Accept: application/json" \
-          "${{ inputs.jira_base_url }}/rest/api/3/issue/${{ inputs.issue_key }}?fields=status" \
+          "$JIRA_BASE_URL/rest/api/3/issue/${ISSUE_KEY}?fields=status" \
           | jq -r '.fields.status.name') || {
-            echo "Warning: could not fetch ${{ inputs.issue_key }} to check its current status"
+            echo "Warning: could not fetch ${ISSUE_KEY} to check its current status"
             exit 0
           }
 
-        if [ "$current" == "${{ inputs.target_status }}" ]; then
-          echo "${{ inputs.issue_key }} is already at '${{ inputs.target_status }}' — nothing to do"
+        if [ "$current" == "$TARGET_STATUS" ]; then
+          echo "${ISSUE_KEY} is already at '${TARGET_STATUS}' — nothing to do"
           exit 0
         fi
 
-        transition_id=$(curl -sf -u "${{ inputs.jira_email }}:${{ inputs.jira_api_token }}" \
+        transition_id=$(curl -sf -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
           -H "Accept: application/json" \
-          "${{ inputs.jira_base_url }}/rest/api/3/issue/${{ inputs.issue_key }}/transitions" \
-          | jq -r --arg target "${{ inputs.target_status }}" '.transitions[] | select(.to.name == $target) | .id' | head -n1)
+          "$JIRA_BASE_URL/rest/api/3/issue/${ISSUE_KEY}/transitions" \
+          | jq -r --arg target "$TARGET_STATUS" '.transitions[] | select(.to.name == $target) | .id' | head -n1)
 
         if [ -z "$transition_id" ]; then
-          echo "Warning: no available transition to status '${{ inputs.target_status }}' for ${{ inputs.issue_key }}"
+          echo "Warning: no available transition to status '${TARGET_STATUS}' for ${ISSUE_KEY}"
           exit 0
         fi
 
-        curl -sf -u "${{ inputs.jira_email }}:${{ inputs.jira_api_token }}" \
+        curl -sf -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
           -X POST -H "Content-Type: application/json" \
           --data "$(jq -n --arg id "$transition_id" '{transition: {id: $id}}')" \
-          "${{ inputs.jira_base_url }}/rest/api/3/issue/${{ inputs.issue_key }}/transitions" \
-          || echo "Warning: failed to transition ${{ inputs.issue_key }} to '${{ inputs.target_status }}'"
+          "$JIRA_BASE_URL/rest/api/3/issue/${ISSUE_KEY}/transitions" \
+          || echo "Warning: failed to transition ${ISSUE_KEY} to '${TARGET_STATUS}'"
 ```
