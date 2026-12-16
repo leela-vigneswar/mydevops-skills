@@ -39,11 +39,13 @@ Passwords are `sensitive = true` variables with no default, supplied with `TF_VA
 - A module call that depends on module defaults for `project` or `domain_name` when the stack uses other values: pass them in.
 
 ## How to work
+Every template is a Markdown file named after the real file plus `.md` (for example `common.sh.md` holds `common.sh`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
+
 1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/terraform/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 
 ## Placeholders and secrets (always)
 - `<NAME>` (or `YOUR_NAME` inside shell scripts) marks a value the student must fill in: domain, zone ID, AWS account ID, region, AMI, Git org, state bucket, registry. Never invent a value. After writing code, list the placeholders used.
-- Never write a real password, token or key into code. Use an environment variable, a `sensitive` variable, SSM Parameter Store or CI secrets, as shown in the templates.
+- Never write a real password, token or key into code. Use a prompt, a placeholder, a `sensitive` variable, SSM Parameter Store or CI secrets, as shown in the templates.
 - The class repos hardcode some of these for lab convenience. When you use the safer form, tell the student in one line what differs from class.

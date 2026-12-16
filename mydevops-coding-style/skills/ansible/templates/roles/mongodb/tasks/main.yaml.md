@@ -1,0 +1,24 @@
+# Template: roles/mongodb/tasks/main.yaml
+
+Example file to imitate. It is reference text and the plugin does not run it.
+
+```
+- name: copy mongodb repo
+  copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+- name: install mongodb server
+  package:
+    name: mongodb-org
+    state: present
+- name: allow remote connections
+  replace:
+    path: /etc/mongod.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+- name: start and enable mongodb
+  service:
+    name: mongod
+    state: started
+    enabled: yes
+```

@@ -1,0 +1,25 @@
+# Template: roles/payment/tasks/main.yaml
+
+Example file to imitate. It is reference text and the plugin does not run it.
+
+```
+- name: app setup
+  import_role:
+    name: common
+    tasks_from: app-setup
+
+- name: python setup
+  import_role:
+    name: common
+    tasks_from: python
+
+- name: systemd setup
+  import_role:
+    name: common
+    tasks_from: systemd-setup
+
+- name: restart
+  import_role:
+    name: common
+    tasks_from: restart
+```

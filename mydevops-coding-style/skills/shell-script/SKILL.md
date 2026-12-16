@@ -27,18 +27,20 @@ Flat folder: `common.sh`, `01-mongodb.sh` ... `10-frontend.sh` (two-digit prefix
 - A component script in the common.sh style is short: set `app_name`, `source ./common.sh`, `check_root`, call the setup functions, `print_total_time`.
 
 ## Running scripts that need a password
-`sudo MYSQL_ROOT_PASSWORD='...' sh 03-mysql.sh` (plain `sudo` drops exported variables). Same idea for `RABBITMQ_PASSWORD`.
+The script asks for the password with `read -r -s -p`, so nothing is stored in the file. Run it as `sudo sh 03-mysql.sh` and type the password when asked.
 
 ## Known gaps in the class code (do not spread them)
 - `VALIDATE` only checks the last command before it; place it right after the command that matters.
 - `TIMESTAMP` is set once at start, so every log line shows the start time.
 
 ## How to work
+Every template is a Markdown file named after the real file plus `.md` (for example `common.sh.md` holds `common.sh`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
+
 1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/shell-script/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 
 ## Placeholders and secrets (always)
 - `<NAME>` (or `YOUR_NAME` inside shell scripts) marks a value the student must fill in: domain, zone ID, AWS account ID, region, AMI, Git org, state bucket, registry. Never invent a value. After writing code, list the placeholders used.
-- Never write a real password, token or key into code. Use an environment variable, a `sensitive` variable, SSM Parameter Store or CI secrets, as shown in the templates.
+- Never write a real password, token or key into code. Use a prompt, a placeholder, a `sensitive` variable, SSM Parameter Store or CI secrets, as shown in the templates.
 - The class repos hardcode some of these for lab convenience. When you use the safer form, tell the student in one line what differs from class.

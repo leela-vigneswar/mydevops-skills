@@ -1,0 +1,17 @@
+# Template: project/07-cart.sh
+
+Example file to imitate. It is reference text and the plugin does not run it.
+
+```
+#!/bin/bash
+
+app_name=cart
+source ./common.sh
+check_root
+
+app_setup
+nodejs_setup
+systemd_setup
+app_restart
+print_total_time
+```
