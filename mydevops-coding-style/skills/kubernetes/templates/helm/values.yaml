@@ -1,0 +1,7 @@
+configmap:
+  mongodbUrl: "mongodb://mongodb:27017/catalogue"
+deployment:
+  imageRepo: <AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/roboshop/catalogue
+  imageVersion: latest
+hpa:
+  cpuPercentage: 80

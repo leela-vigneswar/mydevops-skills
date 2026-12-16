@@ -1,0 +1,35 @@
+---
+name: ansible
+description: Write or fix Ansible playbooks and roles in the JoinDevOps (DAWS 90s) style. Use for configuring servers, roles, templates, inventory, ansible.cfg or group_vars.
+---
+
+# Ansible, JoinDevOps style
+
+## Templates (in `templates/`)
+A full roles-based project: `roboshop.yaml`, `ansible.cfg`, `inventory.ini`, `group_vars/all/all.yaml`, `roles/`. Start from `roles/common/` and the closest component role (`catalogue` NodeJS, `shipping` Java, `payment` Python, `frontend` nginx, `mongodb`/`mysql`/`redis`/`rabbitmq` backing services). `instance-creation.yaml` creates EC2 and DNS records.
+
+## Layout
+One dispatcher playbook (`hosts: "{{ component }}"`, `connection: local`, `become: yes`), one role per component, shared steps in the `common` role called with `import_role` + `tasks_from`.
+
+## Rules
+- Files end in `.yaml`, no leading `---`, 2-space indent, list dashes level with their parent key.
+- Task names: lowercase, start with a verb.
+- Short builtin module names (`copy`, `service`, `package`); full names only for collections (`amazon.aws.*`, `community.*`).
+- `package` rather than `dnf`; `yes` for booleans as in the templates.
+- Hostnames in `group_vars/all/all.yaml` as `<COMPONENT>_HOST`.
+- Role folders only as needed: `tasks templates files vars meta handlers`.
+- Secrets come from SSM with the `amazon.aws.aws_ssm` lookup.
+- Guard one-time work (schema load) with a check task and `when:`.
+
+## Run
+`ansible-playbook -e "component=mysql" -e "env=dev" roboshop.yaml`. `env` is needed wherever a secret is looked up. Required collections: `amazon.aws`, `community.general`, `community.mysql`, `community.rabbitmq`.
+
+## How to work
+1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/ansible/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
+3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
+
+## Placeholders and secrets (always)
+- `<NAME>` (or `YOUR_NAME` inside shell scripts) marks a value the student must fill in: domain, zone ID, AWS account ID, region, AMI, Git org, state bucket, registry. Never invent a value. After writing code, list the placeholders used.
+- Never write a real password, token or key into code. Use an environment variable, a `sensitive` variable, SSM Parameter Store or CI secrets, as shown in the templates.
+- The class repos hardcode some of these for lab convenience. When you use the safer form, tell the student in one line what differs from class.

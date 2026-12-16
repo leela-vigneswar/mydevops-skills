@@ -1,0 +1,14 @@
+{
+  "name": "vignesh-devops-skills",
+  "description": "Claude Code skills for JoinDevOps students",
+  "owner": {
+    "name": "Vignesh"
+  },
+  "plugins": [
+    {
+      "name": "mydevops-coding-style",
+      "source": "./mydevops-coding-style",
+      "description": "Vignesh coding style for shell, Terraform, Ansible, Docker, Kubernetes and CI/CD"
+    }
+  ]
+}
