@@ -31,7 +31,7 @@ description: Write or fix Kubernetes manifests, Helm charts and Argo CD applicat
 - Argo CD: `root-app.yaml` -> `bootstrap/` -> `applications/<scope>/`, project `default`, resources finalizer, automated `prune` and `selfHeal`.
 
 ## Secrets
-Base64 is not encryption. Leave `<BASE64_VALUE>` in committed files and tell the student to create the value with `echo -n 'value' | base64`, or create the Secret with `kubectl create secret`.
+Base64 is not encryption. Leave `<BASE64_VALUE>` in committed files and tell the student to base64-encode the real value themselves (without a trailing newline), or to create the Secret directly in the cluster instead of committing it.
 
 ## Do not copy
 - Helm `valueFiles` order: list `values.yaml` first and `values-<env>.yaml` after it, so the environment wins.
@@ -42,7 +42,7 @@ Base64 is not encryption. Leave `<BASE64_VALUE>` in committed files and tell the
 ## How to work
 Every template is a Markdown file named after the real file plus `.md` (for example `01-namespace.yaml.md` holds `01-namespace.yaml`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
-1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/kubernetes/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+1. Find the closest file in the `templates/` folder next to this SKILL.md and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 

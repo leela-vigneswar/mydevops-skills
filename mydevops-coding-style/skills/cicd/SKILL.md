@@ -19,7 +19,7 @@ The library and workflow files are long. Read the whole file before editing.
 - A component Jenkinsfile stays tiny: `@Library`, `configMap [project, component]`, branch check, one library call.
 - Declarative pipeline, labelled agent, `disableConcurrentBuilds()`, `timeout`.
 - Stage names in kebab-case, in this order as needed: read-version, install-dependencies, unit-tests, library-scan, build-image, trivy-scan, push-image-to-ecr, dev-deploy, api-tests, raise-pr.
-- Deploy: `helm upgrade --install ... --wait --timeout 5m`, then `kubectl rollout status`.
+- Deploy: a Helm upgrade-or-install that waits up to 5 minutes, then a rollout status check.
 - Credentials from Jenkins credentials or GitHub secrets, never in the file.
 - GitHub: reusable workflow in a central `workflows` repo, called with `uses: <org>/workflows/.github/workflows/<file>@main`; report status with the `commit-status` action.
 
@@ -28,14 +28,14 @@ Jenkins: the shared library registered as `jenkins-shared-library`, the agent la
 
 ## Do not copy
 - `printenv` in a pipeline, or committing its output.
-- `curl -k` or `--insecure` against Argo CD in real setups.
+- Skipping TLS certificate checks against Argo CD in real setups.
 - A status step that refers to a commented-out step id.
 - A main-branch job without an `if:` condition.
 
 ## How to work
 Every template is a Markdown file named after the real file plus `.md` (for example `Jenkinsfile.md` holds `Jenkinsfile`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
-1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/cicd/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+1. Find the closest file in the `templates/` folder next to this SKILL.md and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 

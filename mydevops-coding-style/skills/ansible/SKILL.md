@@ -15,19 +15,19 @@ One dispatcher playbook (`hosts: "{{ component }}"`, `connection: local`, `becom
 - Files end in `.yaml`, no leading `---`, 2-space indent, list dashes level with their parent key.
 - Task names: lowercase, start with a verb.
 - Short builtin module names (`copy`, `service`, `package`); full names only for collections (`amazon.aws.*`, `community.*`).
-- `package` rather than `dnf`; `yes` for booleans as in the templates.
+- The generic `package` module rather than a distro-specific one; `yes` for booleans as in the templates.
 - Hostnames in `group_vars/all/all.yaml` as `<COMPONENT>_HOST`.
 - Role folders only as needed: `tasks templates files vars meta handlers`.
 - Secrets come from SSM with the `amazon.aws.aws_ssm` lookup.
 - Guard one-time work (schema load) with a check task and `when:`.
 
 ## Run
-`ansible-playbook -e "component=mysql" -e "env=dev" roboshop.yaml`. `env` is needed wherever a secret is looked up. Required collections: `amazon.aws`, `community.general`, `community.mysql`, `community.rabbitmq`.
+Run `roboshop.yaml` with `component` (for example `mysql`) and `env` (for example `dev`) passed as extra variables. `env` is needed wherever a secret is looked up. Required collections: `amazon.aws`, `community.general`, `community.mysql`, `community.rabbitmq`.
 
 ## How to work
 Every template is a Markdown file named after the real file plus `.md` (for example `roboshop.yaml.md` holds `roboshop.yaml`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
-1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/ansible/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+1. Find the closest file in the `templates/` folder next to this SKILL.md and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 

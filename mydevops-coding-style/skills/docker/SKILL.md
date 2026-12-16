@@ -24,7 +24,7 @@ The class Dockerfiles keep the old single-stage version commented at the bottom 
 ## How to work
 Every template is a Markdown file named after the real file plus `.md` (for example `docker-compose.yaml.md` holds `docker-compose.yaml`). The code is inside the code block. Name the files you write without `.md` and without the code fence.
 
-1. Find the closest file in `${CLAUDE_PLUGIN_ROOT}/skills/docker/templates/` and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
+1. Find the closest file in the `templates/` folder next to this SKILL.md and **read it before writing**. Copy its structure, naming, ordering, indentation and comment voice. Change only what the task needs.
 2. Write only what was asked. Do not add features, folders, tools or "best practice" extras the templates do not have. If something is genuinely risky, mention it in one line after the code.
 3. If the templates do not cover the task, say so, then follow the conventions below as closely as possible.
 
