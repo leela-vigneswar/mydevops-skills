@@ -1,9 +1,13 @@
 {
   "name": "mydevops-coding-style",
   "version": "1.0.0",
-  "description": "Write shell, Terraform, Ansible, Docker, Kubernetes and CI/CD code in the JoinDevOps.",
+  "description": "Write shell, Terraform, Ansible, Docker, Kubernetes and CI/CD code in the JoinDevOps class style",
   "author": {
     "name": "Vignesh",
     "url": "https://leelavignesh.in"
-  }
+  },
+  "homepage": "https://github.com/leela-vigneswar/mydevops-skills",
+  "repository": "https://github.com/leela-vigneswar/mydevops-skills",
+  "license": "MIT",
+  "keywords": ["devops", "shell", "terraform", "ansible", "docker", "kubernetes", "helm", "argocd", "jenkins", "github-actions"]
 }

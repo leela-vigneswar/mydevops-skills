@@ -2,6 +2,18 @@
 
 Six skills that help Claude write code in the JoinDevOps class style: shell-script, terraform, ansible, docker, kubernetes (with Helm and Argo CD) and cicd (Jenkins and GitHub Actions).
 
+## Install
+```bash
+/plugin install mydevops-coding-style --marketplace leela-vigneswar/mydevops-skills
+```
+On older Claude Code versions, add the marketplace first and then install:
+```bash
+claude plugin marketplace add leela-vigneswar/mydevops-skills
+```
+```bash
+claude plugin install mydevops-coding-style@vignesh-devops-skills
+```
+
 ## Use
 Ask normally, for example "write a shell script to install redis" or "write a k8s manifest for a payment service". The matching skill loads by itself. To call one directly: `/mydevops-coding-style:terraform`.
 

@@ -262,8 +262,8 @@ jobs:
           chmod +x argocd
           sudo mv argocd /usr/local/bin/argocd
 
-          argocd app sync ${{ inputs.argocd-app }} --insecure
-          argocd app wait ${{ inputs.argocd-app }} --health --timeout 300 --insecure
+          argocd app sync ${{ inputs.argocd-app }}
+          argocd app wait ${{ inputs.argocd-app }} --health --timeout 300
       - name: status-dev-deploy
         if: steps.sync-and-wait-argocd.outcome == 'success' || steps.sync-and-wait-argocd.outcome == 'failure'
         uses: <GIT_ORG>/workflows/.github/actions/commit-status@main
