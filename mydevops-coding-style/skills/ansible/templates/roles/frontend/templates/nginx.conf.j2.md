@@ -50,7 +50,7 @@ http {
         location /images/ {
           expires 5s;
           root   /usr/share/nginx/html;
-          try_files $uri /images/placeholder.jpg;
+          try_files $uri =404;
         }
         location /api/catalogue/ { proxy_pass http://{{ CATALOGUE_HOST }}/; }
         location /api/user/ { proxy_pass http://{{ USER_HOST }}/; }
